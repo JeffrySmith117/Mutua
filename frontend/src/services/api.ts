@@ -1,4 +1,5 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
+import { tokenExpirado } from '../utils/jwt'
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080/api/v1'
 
@@ -20,6 +21,15 @@ if (typeof window !== 'undefined') {
 // Interceptor: adiciona token de autenticação em todas as requisições
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('@mutua:token')
+  if (token && tokenExpirado(token)) {
+    // Token vencido: nem chega ao servidor, a sessão termina aqui.
+    localStorage.removeItem('@mutua:token')
+    localStorage.removeItem('@mutua:usuario')
+    if (window.location.pathname !== '/entrar') {
+      window.location.href = '/entrar'
+    }
+    throw new axios.CanceledError('Sessão expirada. Entre novamente.')
+  }
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
