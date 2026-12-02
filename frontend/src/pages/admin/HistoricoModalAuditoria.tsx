@@ -1,3 +1,4 @@
+import Janela from '../../components/Janela'
 import React from 'react'
 import type { RegistroHistorico } from '../../services/adminService'
 
@@ -24,8 +25,6 @@ export const HistoricoModalAuditoria: React.FC<Props> = ({ registro, aoFechar })
         return <span className="badge-auditoria status-em-uso">● Em Uso / Em Campo</span>
       case 'cancelada':
         return <span className="badge-auditoria status-cancelada">✕ Cancelada pelo Associado</span>
-      case 'nao_compareceu':
-        return <span className="badge-auditoria status-nao_compareceu">⚠ Não compareceu</span>
       case 'recusada':
         return <span className="badge-auditoria status-recusada">✕ Recusada pela Gestão</span>
       default:
@@ -49,14 +48,7 @@ export const HistoricoModalAuditoria: React.FC<Props> = ({ registro, aoFechar })
   }
 
   return (
-    <div className="modal-admin-overlay" onClick={aoFechar}>
-      <div
-        className="modal-admin-container modal-auditoria-container"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="titulo-auditoria"
-      >
+    <Janela className="modal-admin-container modal-auditoria-container" fechar={aoFechar} titulo="Ficha de auditoria">
         {/* Cabeçalho Oficial Timbrado */}
         <div className="auditoria-cabecalho-timbrado">
           <div className="auditoria-timbre-esquerda">
@@ -252,8 +244,7 @@ export const HistoricoModalAuditoria: React.FC<Props> = ({ registro, aoFechar })
             🖨️ Imprimir Ficha de Auditoria
           </button>
         </div>
-      </div>
-    </div>
+    </Janela>
   )
 }
 

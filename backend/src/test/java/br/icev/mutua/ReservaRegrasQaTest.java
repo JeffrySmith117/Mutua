@@ -32,7 +32,7 @@ class ReservaRegrasQaTest extends IntegracaoBase {
         checkin(token, id).andExpect(status().isConflict()); // 20 min antes: ainda fechado
 
         Relogio.fixar(dia.atTime(12, 50));
-        checkin(token, id).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("EM_USO"));
+        checkin(token, id).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("em_uso"));
 
         String tardia = criarSala(token, sala, diaUtil(41), "16:00", "17:00");
         Relogio.fixar(diaUtil(41).atTime(16, 31));
